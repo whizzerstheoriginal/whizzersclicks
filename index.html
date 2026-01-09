@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        background: #1e1e1e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, Sans-Serif;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      /* START MENU */
+      #startmenu {
+        text-align: center;
+        color: white;
+      }
+
+      #startbutton {
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #ff4d4d;
+        color: white;
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+        transition: transform 0.2s;
+      }
+
+      #startbutton:hover {
+        transform: scale(1.1);
+      }
+
+      /* GAME BUTTON */
+      #femboy {
+        background-color: red;
+        color: white;
+        width: 80px;
+        height: 80px;
+        border: none;
+        border-radius: 50%;
+        font-size: 14px;
+        cursor: pointer;
+
+        display: none; /* hidden until game starts */
+        align-items: center;
+        justify-content: center;
+
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        transition: transform 0.2s;
+      }
+
+      #femboy:hover {
+        transform: scale(1.1);
+      }
+
+      /* Falling balls */
+      .ball {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        animation: fall 2s linear forwards;
+      }
+
+      @keyframes fall {
+        from { transform: translateY(0); }
+        to { transform: translateY(100vh); }
+      }
+    </style>
+
+    <title>Hello, World!</title>
+  </head>
+
+  <body>
+
+    <!-- START MENU -->
+    <div id="startmenu">
+      <h1>welcome to whizzers clicks</h1>
+      <button id="startbutton">start game</button>
+    </div>
+
+    <!-- Meow sound -->
+    <audio id="meowsound" src="https://www.soundjay.com/cat/sounds/cat-meow-2.mp3"></audio>
+
+    <!-- Game button -->
+    <button id="femboy">femboy</button>
+
+    <script>
+      const startmenu = document.getElementById("startmenu");
+      const startbutton = document.getElementById("startbutton");
+      const femboy = document.getElementById("femboy");
+      const meow = document.getElementById("meowsound");
+
+      meow.volume = 1;
+
+      // Start menu logic
+      startbutton.addEventListener("click", () => {
+        startmenu.style.display = "none";   // hide menu
+        femboy.style.display = "flex";      // show game button
+      });
+
+      // Game button logic
+      femboy.addEventListener("click", () => {
+        meow.currentTime = 0;
+        meow.play();
+
+        const ball = document.createElement("div");
+        ball.classList.add("ball");
+
+        ball.style.left = Math.random() * window.innerWidth + "px";
+        ball.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+
+        document.body.appendChild(ball);
+
+        setTimeout(() => ball.remove(), 2000);
+      });
+    </script>
+
+  </body>
+</html>
+</html>
